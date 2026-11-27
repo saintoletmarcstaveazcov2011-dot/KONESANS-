@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KONESANS — Prototype 2026</title>
+<style>
+:root{
+ --navy:#071A3A;--blue:#2563EB;--cyan:#06B6D4;--violet:#7C3AED;
+ --gold:#F59E0B;--bg:#F6F8FC;--card:#fff;--text:#14213D;--muted:#64748B;
+ --line:#E5EAF2;--grad:linear-gradient(135deg,#2563EB,#7C3AED 55%,#06B6D4);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}.hidden{display:none!important}
+.app{min-height:100vh;display:flex}.side{width:245px;background:var(--navy);color:#fff;padding:24px 16px;position:fixed;inset:0 auto 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;margin-bottom:35px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#fff,#dbeafe);display:grid;place-items:center;color:var(--navy);font-weight:1000;font-size:25px;box-shadow:0 5px 25px #0004}
+.brand small{display:block;color:#93C5FD;font-size:10px;letter-spacing:1px}
+.nav button{width:100%;border:0;background:transparent;color:#CBD5E1;text-align:left;padding:12px 13px;border-radius:12px;margin:3px 0;cursor:pointer}
+.nav button:hover,.nav button.active{background:#ffffff14;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+.main{margin-left:245px;width:calc(100% - 245px);padding:26px 34px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:25px}
+.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;max-width:440px;width:100%}
+.user{display:flex;align-items:center;gap:10px;font-weight:700}.avatar{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
+.hero{border-radius:25px;padding:32px;color:#fff;background:linear-gradient(120deg,#071A3A,#173B82 55%,#4C1D95);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-80px;top:-100px;background:#06B6D455;filter:blur(8px)}
+.hero h1{font-size:35px;margin:0 0 8px}.hero p{color:#DCE8FF;max-width:600px}.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.btn.gold{background:var(--gold);color:#172033}.btn.light{background:#fff;color:var(--navy)}
+.section{margin-top:26px}.section h2{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 22px #0f172a08}.cat{cursor:pointer;transition:.2s}.cat:hover{transform:translateY(-3px);box-shadow:0 12px 30px #2563eb18}
+.icon{width:45px;height:45px;border-radius:14px;background:#EEF4FF;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.cat b{display:block}.muted{color:var(--muted);font-size:13px}
+.progress{height:8px;background:#E9EEF6;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--grad);width:65%}
+.ai{display:grid;grid-template-columns:1fr 330px;gap:18px}.chat{height:420px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;padding:5px}.msg{max-width:82%;padding:12px 14px;border-radius:15px;margin:9px 0;background:#F1F5F9}.msg.me{margin-left:auto;background:#E8F0FF}.composer{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}.composer input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px}
+.auth{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#2563eb22,transparent 35%),var(--navy);padding:20px}
+.authbox{width:min(430px,100%);background:#fff;border-radius:25px;padding:30px;box-shadow:0 25px 80px #0006}.authbox .biglogo{margin:auto auto 15px;width:65px;height:65px;border-radius:20px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:1000}
+.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px}.authbox .btn{width:100%;margin-top:8px}.switch{margin-top:16px;text-align:center;color:var(--muted);font-size:14px}.link{color:var(--blue);font-weight:800;cursor:pointer}
+@media(max-width:800px){.side{width:70px;padding:18px 9px}.brand span,.brand small,.nav button span{display:none}.brand{justify-content:center}.nav button{text-align:center}.main{margin-left:70px;width:calc(100% - 70px);padding:18px}.ai{grid-template-columns:1fr}.top{align-items:stretch;flex-direction:column}.search{max-width:none}}
+</style>
+</head>
+<body>
+
+<div id="auth" class="auth">
+  <div class="authbox">
+    <div class="biglogo">K</div>
+    <h1 id="authTitle" style="text-align:center;margin:0">KONESANS</h1>
+    <p id="authSub" class="muted" style="text-align:center">Aprann. Devlope. Avanse.</p>
+    <div id="nameField" class="field hidden"><label>Non konplè</label><input id="name" placeholder="Non ou"></div>
+    <div class="field"><label>Imèl</label><input id="email" type="email" placeholder="egzanp@email.com"></div>
+    <div class="field"><label>Modpas</label><input id="password" type="password" placeholder="••••••••"></div>
+    <button class="btn" onclick="submitAuth()" id="authBtn">Konekte</button>
+    <div class="switch"><span id="switchText">Ou poko gen kont?</span> <span class="link" onclick="toggleAuth()" id="switchLink">Enskri</span></div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+<aside class="side">
+  <div class="brand"><div class="logo">K</div><div><span>KONESANS</span><small>APRENN • DEVLOPE • AVANSE</small></div></div>
+  <div class="nav">
+    <button class="active" onclick="show('home',this)">🏠 <span>Akèy</span></button>
+    <button onclick="show('courses',this)">📚 <span>Kou</span></button>
+    <button onclick="show('quiz',this)">🧠 <span>Quiz</span></button>
+    <button onclick="show('ai',this)">🤖 <span>AI Asistan</span></button>
+    <button onclick="show('schedule',this)">🗓️ <span>Orè etid</span></button>
+    <button onclick="show('progress',this)">📈 <span>Pwogrè</span></button>
+    <button onclick="show('profile',this)">👤 <span>Profil</span></button>
+  </div>
+</aside>
+<main class="main">
+<header class="top"><input id="searchBox" class="search" placeholder="🔎 Chèche matyè, branch oswa sijè..." oninput="searchSubjects(this.value)"><div class="user"><div id="userName">Etidyan</div><div class="avatar">M</div></div></header>
+
+<section id="home">
+<div class="hero"><h1>Aprann. Devlope. Avanse.</h1><p>Yon espas modèn pou etidyan aprann, pratike, poze kesyon epi suiv pwogrè yo.</p><button class="btn gold" onclick="showById('courses')">Eksplore kou</button></div>
+<div class="section"><h2>Tout matyè ak domèn</h2><p class="muted">Plis pase 20 matyè ak plizyè dizèn branch pou eksplore.</p><div class="grid" id="cats"></div></div>
+<div class="section"><h2>Kontinye aprann</h2><div class="card"><b>Aljèb — Fondamantal</b><p class="muted">12 leson • 3 quiz</p><div class="progress"><i></i></div><p class="muted">65% fini</p></div></div>
+</section>
+
+<section id="courses" class="hidden"><h1>Matyè ak branch yo</h1><p class="muted">Chwazi yon matyè pou dekouvri tout branch li yo.</p><div class="grid" id="courseGrid"></div></section>
+<section id="subjectDetail" class="hidden"><button class="btn light" onclick="showById('courses')">← Retounen nan matyè yo</button><h1 id="subjectTitle">Matyè</h1><p class="muted" id="subjectIntro">Chwazi yon branch pou kontinye.</p><div class="grid" id="branchGrid"></div><div class="card" style="margin-top:18px"><b>Sa k ap vini</b><p class="muted">Chak branch ap resevwa kou, leson, fich rezime, egzèsis, quiz ak egzamen. Kontni sa yo ap ajoute etap pa etap.</p></div></section>
+<section id="quiz" class="hidden"><h1>Quiz rapid 🧠</h1><div class="card"><h3>Si 2x + 4 = 10, konbyen x ye?</h3><button class="btn" onclick="alert('Bravo! x = 3')">3</button> <button onclick="alert('Eseye ankò!')">2</button> <button onclick="alert('Eseye ankò!')">4</button></div></section>
+
+<section id="ai" class="hidden"><h1>AI Asistan 🤖</h1><div class="ai"><div class="card chat"><div class="messages" id="messages"><div class="msg">Bonjou! 👋 Mwen se AI Asistan KONESANS. Poze m yon kesyon sou yon leson.</div></div><div class="composer"><input id="aiInput" placeholder="Ekri kesyon ou..." onkeydown="if(event.key==='Enter')askAI()"><button class="btn" onclick="askAI()">Voye</button></div></div><div class="card"><h3>Sa m ka ede w</h3><p>📘 Eksplike leson</p><p>🧮 Rezoud egzèsis</p><p>📝 Fè rezime</p><p>🧠 Prepare quiz</p><p>🌍 Tradui tèks</p></div></div></section>
+
+<section id="schedule" class="hidden"><h1>Orè etid</h1><div class="card"><h3>Jodi a</h3><p>08:00 — Matematik</p><p>14:00 — Franse</p><p>18:00 — Enfòmatik</p></div></section>
+<section id="progress" class="hidden"><h1>Pwogrè mwen</h1><div class="grid"><div class="card"><h2>68%</h2><p class="muted">Pwogrè jeneral</p></div><div class="card"><h2>12</h2><p class="muted">Kou fini</p></div><div class="card"><h2>37</h2><p class="muted">Leson etidye</p></div></div></section>
+<section id="profile" class="hidden"><h1>Profil</h1><div class="card"><h3 id="profileName">Etidyan</h3><p class="muted" id="profileEmail">email</p><button class="btn" onclick="logout()">Dekonekte</button></div></section>
+</main></div>
+
+<script>
+const categories=[
+{icon:'📐',name:'Matematik',branches:['Aritmetik','Aljèb','Jewometri','Trigonometri','Pre-kalkil','Kalkil diferansyèl','Kalkil entegral','Estatistik','Pwobabilite','Matematik finansyè','Matematik disrè']},
+{icon:'⚗️',name:'Chimi',branches:['Chimi jeneral','Chimi òganik','Chimi inòganik','Chimi analitik','Chimi fizik','Byochimi','Elektwochimi','Chimi anviwònman']},
+{icon:'⚡',name:'Fizik',branches:['Mekanik','Tèmik ak chalè','Elektrisite','Mayetis','Optik','Ond ak son','Fizik modèn','Astwofizik']},
+{icon:'🧬',name:'Biyoloji',branches:['Biyoloji selilè','Jenetik','Botanik','Zooloji','Ekoloji','Mikwobyoloji','Anatomi','Fizyoloji','Evolisyon']},
+{icon:'🌱',name:'Syans natirèl',branches:['Syans lavi','Syans tè','Anviwònman','Syans agrikòl','Syans sante']},
+{icon:'💻',name:'Enfòmatik',branches:['Enfòmatik debaz','Pwogramasyon','Devlopman entènèt','Baz done','Rezo enfòmatik','Sistèm operasyon','Sibèsekirite','Entèlijans atifisyèl','Algoritm']},
+{icon:'🇫🇷',name:'Franse',branches:['Gramè','Konjigasyon','Òtograf','Vokabilè','Konpreyansyon tèks','Redaksyon','Ekspresyon oral','Literati franse']},
+{icon:'🇬🇧',name:'Anglè',branches:['Grammar','Vocabulary','Reading','Writing','Listening','Speaking','Pronunciation']},
+{icon:'🇭🇹',name:'Kreyòl',branches:['Gramè kreyòl','Òtograf kreyòl','Vokabilè','Redaksyon','Literati kreyòl','Istwa lang lan']},
+{icon:'🇪🇸',name:'Espanyòl',branches:['Gramè','Konjigasyon','Vokabilè','Konpreyansyon','Ekspresyon oral','Redaksyon']},
+{icon:'📖',name:'Literati',branches:['Literati ayisyèn','Literati franse','Literati afriken','Pwezi','Women','Teyat','Kritik literè']},
+{icon:'🏛️',name:'Istwa',branches:['Istwa Ayiti','Istwa Karayib','Istwa Amerik','Istwa Ewòp','Istwa Afrik','Istwa mondyal','Istwa ansyen']},
+{icon:'🌎',name:'Jewografi',branches:['Jewografi fizik','Jewografi imen','Jewografi ekonomik','Katografi','Klima','Popilasyon','Jewografi Ayiti']},
+{icon:'💰',name:'Ekonomi',branches:['Mikwoekonomi','Makwoekonomi','Istwa panse ekonomik','Ekonomi entènasyonal','Finans piblik','Devlopman ekonomik','Mache ak monopòl']},
+{icon:'🧠',name:'Filozofi',branches:['Filozofi jeneral','Lojik','Etik','Metafizik','Filozofi politik','Istwa filozofi','Epistemoloji']},
+{icon:'⚖️',name:'Dwa',branches:['Dwa sivil','Dwa penal','Dwa konstitisyonèl','Dwa administratif','Dwa entènasyonal','Dwa travay']},
+{icon:'📊',name:'Kontablite',branches:['Kontablite jeneral','Kontablite finansyè','Kontablite jesyon','Kontablite analitik','Odit','Taks ak fiskalite']},
+{icon:'🗣️',name:'Kominikasyon',branches:['Kominikasyon oral','Kominikasyon ekri','Jounalis','Relasyon piblik','Medya dijital']},
+{icon:'🎨',name:'Atizay',branches:['Desen','Penti','Mizik','Istwa atizay','Foto','Grafik']},
+{icon:'🔬',name:'Syans sosyal',branches:['Sosyoloji','Sikoloji','Antwopoloji','Syans politik','Relasyon entènasyonal']},
+{icon:'🩺',name:'Syans sante',branches:['Sante piblik','Nitrisyon','Premye swen','Ijyèn','Anatomi debaz']},
+{icon:'⚙️',name:'Teknoloji ak jeni',branches:['Jeni mekanik','Jeni elektrik','Jeni sivil','Elektwonik','Robotik','Enèji renouvlab']}
+];
+function renderCats(){
+ const c=document.getElementById('cats'),g=document.getElementById('courseGrid');
+ const card=x=>`<div class="card cat" onclick="openCategory('${x.name}')"><div class="icon">${x.icon}</div><b>${x.name}</b><span class="muted">${x.branches.length} branch • Dekouvri →</span></div>`;
+ if(c)c.innerHTML=categories.map(card).join('');
+ if(g)g.innerHTML=categories.map(card).join('');
+}
+function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showById(id){show(id)}
+function openCategory(name){
+ const subject=categories.find(x=>x.name===name);if(!subject)return;
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById('subjectDetail').classList.remove('hidden');
+ document.getElementById('subjectTitle').textContent=subject.icon+' '+subject.name;
+ document.getElementById('subjectIntro').textContent='Chwazi youn nan branch '+subject.name.toLowerCase()+' yo pou w ka jwenn kou ak leson.';
+ document.getElementById('branchGrid').innerHTML=subject.branches.map((b,i)=>`<div class="card"><b>${b}</b><p class="muted">Kou • Leson • Egzèsis • Quiz</p><button class="btn" onclick="branchNotice('${subject.name}','${b}')">Eksplore</button></div>`).join('');
+}
+function branchNotice(subject,branch){alert('Ou chwazi: '+subject+' — '+branch+'. Leson ak egzèsis pou branch sa a ap ajoute nan pwochen etap la.');}
+function searchSubjects(value){
+ const q=value.trim().toLocaleLowerCase();
+ const filtered=categories.filter(x=>x.name.toLocaleLowerCase().includes(q)||x.branches.some(b=>b.toLocaleLowerCase().includes(q)));
+ const card=x=>`<div class="card cat" onclick="openCategory('${x.name}')"><div class="icon">${x.icon}</div><b>${x.name}</b><span class="muted">${x.branches.length} branch • Dekouvri →</span></div>`;
+ const g=document.getElementById('courseGrid');if(g)g.innerHTML=filtered.map(card).join('')||'<p class="muted">Pa gen matyè oswa branch ki koresponn ak rechèch sa a.</p>';
+}
+function toggleAuth(){let signup=document.getElementById('nameField').classList.toggle('hidden');let isSignup=!signup;document.getElementById('authTitle').textContent=isSignup?'Kreye kont ou':'KONESANS';document.getElementById('authBtn').textContent=isSignup?'Enskri':'Konekte';document.getElementById('switchText').textContent=isSignup?'Ou deja gen kont?':'Ou poko gen kont?';document.getElementById('switchLink').textContent=isSignup?'Konekte':'Enskri'}
+function submitAuth(){let email=document.getElementById('email').value.trim();let name=document.getElementById('name').value.trim()||'Etidyan';if(!email||!document.getElementById('password').value){alert('Tanpri ranpli imèl ak modpas.');return}localStorage.setItem('kn_user',JSON.stringify({name,email}));startApp()}
+function startApp(){let u=JSON.parse(localStorage.getItem('kn_user')||'{"name":"Etidyan","email":""}');document.getElementById('userName').textContent='Bonjou, '+u.name;document.getElementById('profileName').textContent=u.name;document.getElementById('profileEmail').textContent=u.email;document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderCats()}
+function logout(){localStorage.removeItem('kn_user');location.reload()}
+function askAI(){let input=document.getElementById('aiInput'),q=input.value.trim();if(!q)return;let m=document.getElementById('messages');m.innerHTML+=`<div class="msg me">${q}</div>`;input.value='';let answer='Mwen ka ede w konprann sa. Pou yon repons egzak, voye non leson an oswa egzèsis la. Nan vèsyon pwodiksyon an, ekran sa a ap konekte ak yon modèl IA reyèl.';if(/2x|aljeb|aljèb/i.test(q))answer='Pou 2x + 4 = 10: retire 4 sou toude bò yo → 2x = 6; divize pa 2 → x = 3. ✅';setTimeout(()=>{m.innerHTML+=`<div class="msg">${answer}</div>`;m.scrollTop=m.scrollHeight},400)}
+window.onload=()=>{renderCats();if(localStorage.getItem('kn_user'))startApp()}
+</script>
+</body></html>
